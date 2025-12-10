@@ -1,0 +1,39 @@
+<div class="max-w-3xl mx-auto p-8 bg-gradient-to-br from-white to-emerald-50 rounded-2xl shadow-xl border border-emerald-100">
+  <!-- Header -->
+  <h2 class="text-3xl font-extrabold text-gray-800 mb-2 text-center">My Profile</h2>
+  <p class="text-gray-500 text-center mb-8">Manage your account information</p>
+
+  <!-- Profile Card -->
+  <div class="bg-white rounded-xl shadow p-6 border border-gray-200">
+    <dl class="divide-y divide-gray-200">
+      <div class="py-3 flex justify-between">
+        <dt class="font-semibold text-gray-700">👤 Username</dt>
+        <dd class="text-gray-800"><%= currentUser.username %></dd>
+      </div>
+      <div class="py-3 flex justify-between">
+        <dt class="font-semibold text-gray-700">📧 Email</dt>
+        <dd class="text-gray-800"><%= currentUser.email %></dd>
+      </div>
+      <div class="py-3 flex justify-between">
+        <dt class="font-semibold text-gray-700">🔑 Role</dt>
+        <dd class="capitalize text-gray-800"><%= currentUser.role %></dd>
+      </div>
+      <div class="py-3 flex justify-between">
+        <dt class="font-semibold text-gray-700">📅 Member since</dt>
+        <dd class="text-gray-800"><%= currentUser.createdAt.toDateString() %></dd>
+      </div>
+    </dl>
+  </div>
+
+  <!-- Actions -->
+  <div class="mt-8 flex justify-center gap-4">
+    <a href="/reader/dashboard" 
+       class="px-6 py-2 bg-emerald-600 text-white font-medium rounded-lg shadow hover:bg-emerald-700 transition">
+      ⬅ Back to Dashboard
+    </a>
+    <a href="/reader/saved" 
+       class="px-6 py-2 bg-blue-600 text-white font-medium rounded-lg shadow hover:bg-blue-700 transition">
+      💾 View Saved Articles
+    </a>
+  </div>
+</div>

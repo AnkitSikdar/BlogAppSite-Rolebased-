@@ -1,0 +1,55 @@
+<div class="p-6 bg-gradient-to-br from-white to-emerald-50 rounded-xl shadow-lg border border-emerald-100">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6">Explore Articles</h2>
+
+  <% if (!articles || articles.length === 0) { %>
+    <div class="p-6 text-center bg-white rounded-lg shadow border border-gray-200">
+      <p class="text-gray-500">No articles found.</p>
+      <a href="/" class="mt-4 inline-block px-4 py-2 bg-emerald-600 text-white rounded-lg shadow hover:bg-emerald-700">
+        Back to Home
+      </a>
+    </div>
+  <% } else { %>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <% articles.forEach(article => { %>
+        <div class="bg-white rounded-lg shadow hover:shadow-md transition overflow-hidden border border-gray-200">
+          
+          <!-- ✅ Article Image -->
+          <% if (article.image) { %>
+            <img src="/uploads/<%= article.image %>" 
+                 alt="<%= article.title %>" 
+                 class="w-full h-48 object-cover">
+          <% } else { %>
+            <img src="https://via.placeholder.com/400x250?text=No+Image" 
+                 alt="No image" 
+                 class="w-full h-48 object-cover">
+          <% } %>
+
+          <!-- ✅ Article Content -->
+          <div class="p-6">
+            <h3 class="text-xl font-semibold text-gray-800"><%= article.title %></h3>
+            <p class="text-sm text-gray-500 mt-2">
+              Category: <%= article.category ? article.category.name : "Uncategorized" %>
+            </p>
+            <p class="mt-3 text-gray-600 line-clamp-3"><%= article.content.substring(0,150) %>...</p>
+
+            <div class="mt-4 flex gap-2">
+              <!-- ✅ Corrected Read More -->
+              <a href="/reader/article/<%= article.slug %>" 
+                 class="px-4 py-2 bg-emerald-600 text-white rounded-lg shadow hover:bg-emerald-700">
+                Read More
+              </a>
+
+              <!-- ✅ Toggle Save Button (AJAX-ready) -->
+              <button type="button"
+                      class="toggle-save px-4 py-2 <%= currentUser && currentUser.savedArticles.includes(article._id) ? 'bg-red-500 hover:bg-red-600' : 'bg-blue-500 hover:bg-blue-600' %> text-white rounded-lg shadow"
+                      data-id="<%= article._id %>"
+                      data-saved="<%= currentUser && currentUser.savedArticles.includes(article._id) %>">
+                <%= currentUser && currentUser.savedArticles.includes(article._id) ? "Unsave" : "Save" %>
+              </button>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>

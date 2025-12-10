@@ -1,0 +1,51 @@
+<div class="max-w-4xl mx-auto p-6 bg-gradient-to-br from-white to-emerald-50 rounded-xl shadow-lg border border-emerald-100">
+
+  <!-- Article Title -->
+  <h1 class="text-3xl font-bold text-gray-800 mb-4"><%= article.title %></h1>
+
+  <!-- Meta Info -->
+  <div class="flex items-center text-sm text-gray-500 mb-6">
+    <span>✍️ <%= article.author.username %></span>
+    <span class="mx-2">•</span>
+    <span>📂 <%= article.category ? article.category.name : "Uncategorized" %></span>
+    <span class="mx-2">•</span>
+    <span><%= article.createdAt.toDateString() %></span>
+  </div>
+
+  <!-- Image -->
+  <% if (article.image) { %>
+    <img src="/uploads/<%= article.image %>"
+         alt="<%= article.title %>"
+         class="w-full h-72 object-cover rounded-lg shadow mb-6">
+  <% } else { %>
+    <img src="https://via.placeholder.com/800x400?text=No+Image"
+         alt="No image"
+         class="w-full h-72 object-cover rounded-lg shadow mb-6">
+  <% } %>
+
+  <!-- Content -->
+  <div class="prose max-w-none text-gray-700 leading-relaxed mb-6">
+    <%= article.content %>
+  </div>
+
+  <!-- ✅ Save/Unsave Button -->
+  <% if (currentUser && currentUser.role === "reader") { %>
+    <button 
+      class="toggle-save px-6 py-2 <%= currentUser.savedArticles.includes(article._id) ? 'bg-red-500 hover:bg-red-600' : 'bg-blue-500 hover:bg-blue-600' %> text-white rounded-lg shadow transition"
+      data-id="<%= article._id %>"
+      data-saved="<%= currentUser.savedArticles.includes(article._id) %>">
+      <%= currentUser.savedArticles.includes(article._id) ? "Unsave" : "Save" %>
+    </button>
+  <% } %>
+
+  <!-- Back Button -->
+  <div class="mt-6">
+    <a href="/reader/explore"
+       class="px-4 py-2 bg-emerald-600 text-white rounded-lg shadow hover:bg-emerald-700">
+      ← Back to Explore
+    </a>
+  </div>
+</div>
+
+<!-- ✅ Load Save/Unsave Toggle Script -->
+<script src="/js/saveToggle.js"></script>

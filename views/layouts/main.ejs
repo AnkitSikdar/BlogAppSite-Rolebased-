@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= typeof title !== 'undefined' ? title : 'Admin Panel' %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-teal-500 to-emerald-600 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between h-16 items-center">
+      <a href="/" class="text-2xl font-bold text-white">BlogApp</a>
+      <a href="/logout" class="text-white hover:text-yellow-300">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Sidebar (dynamic include) -->
+ <% if (currentUser && !["/login", "/register"].includes(path)) { %>
+  <% if (currentUser.role === "admin") { %>
+    <%- include("../partials/_sidebar_admin") %>
+  <% } else if (currentUser.role === "author") { %>
+    <%- include("../partials/_sidebar_author") %>
+  <% } else if (currentUser.role === "reader") { %>
+    <%- include("../partials/_sidebar_reader") %>
+  <% } %>
+<% } %>
+
+  <!-- Main content -->
+  <main class="ml-64 pt-20 p-6">
+    <div class="bg-white/70 backdrop-blur-md rounded-2xl shadow-xl p-8 border border-gray-200">
+      <%- body %>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="ml-64 mt-8 py-6 text-center bg-gradient-to-r from-teal-500 to-emerald-600 text-white">
+    <p>&copy; <%= new Date().getFullYear() %> BlogApp. All rights reserved.</p>
+  </footer>
+
+
+ <script src="/js/saveToggle.js"></script>
+
+</body>
+</html>

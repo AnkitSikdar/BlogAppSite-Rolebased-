@@ -1,0 +1,21 @@
+<!-- Navigation header with JWT-based user authentication -->
+<nav class="bg-blue-600 text-white p-4">
+  <div class="container mx-auto flex justify-between items-center">
+    <a href="/" class="text-2xl font-bold">Blog Website</a>
+    <div>
+      <% if (user) { %>
+        <span class="mr-4">Welcome, <%= user.username %> (<%= user.role %>)</span>
+        <% if (user.role === 'Admin') { %>
+          <a href="/admin" class="mr-4">Admin Panel</a>
+        <% } %>
+        <% if (user.role === 'Author') { %>
+          <a href="/author" class="mr-4">Author Panel</a>
+        <% } %>
+        <a href="/logout">Logout</a>
+      <% } else { %>
+        <a href="/login" class="mr-4">Login</a>
+        <a href="/register">Register</a>
+      <% } %>
+    </div>
+  </div>
+</nav>

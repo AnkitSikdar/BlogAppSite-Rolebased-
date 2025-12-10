@@ -1,0 +1,35 @@
+<div class="container mt-5">
+  <!-- Title -->
+  <h1 class="mb-4"><%= article.title %></h1>
+
+  <!-- Article Image -->
+  <% if (article.image) { %>
+    <img src="/uploads/<%= article.image %>" 
+         alt="<%= article.title %>" 
+         class="img-fluid mb-4 rounded shadow-sm"
+         style="max-height:400px; object-fit:cover; width:100%;">
+  <% } else { %>
+    <img src="https://via.placeholder.com/800x400?text=No+Image" 
+         alt="No image available" 
+         class="img-fluid mb-4 rounded shadow-sm">
+  <% } %>
+
+  <!-- Metadata -->
+  <p class="text-muted">
+    <strong>Category:</strong> <%= article.category ? article.category.name : "Uncategorized" %><br>
+    <strong>Author:</strong> <%= article.author ? article.author.username : "Unknown" %><br>
+    <strong>Published on:</strong> <%= article.createdAt ? article.createdAt.toDateString() : "" %>
+  </p>
+
+  <hr>
+
+  <!-- Content -->
+  <div class="article-content mt-3">
+    <p><%= article.content %></p>
+  </div>
+
+  <!-- Back Button -->
+  <div class="mt-4">
+    <a href="/" class="btn btn-secondary">← Back to Articles</a>
+  </div>
+</div>

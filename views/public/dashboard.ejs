@@ -1,0 +1,27 @@
+<div class="flex justify-center items-center min-h-screen bg-gradient-to-r from-teal-50 to-emerald-100">
+  <div class="max-w-3xl w-full bg-white shadow-lg rounded-2xl p-8 border border-gray-200">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Public Dashboard</h2>
+
+    <p class="text-gray-600 mb-6">
+      Welcome, <span class="font-semibold"><%= currentUser ? currentUser.username : "Guest" %></span> 👋
+    </p>
+
+    <% if (currentUser) { %>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <a href="/public/profile"
+           class="p-6 bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-xl shadow hover:scale-105 transition transform">
+          <h3 class="text-xl font-semibold mb-2">👤 My Profile</h3>
+          <p>View your account details</p>
+        </a>
+
+        <a href="/public/saved"
+           class="p-6 bg-gradient-to-br from-yellow-500 to-orange-600 text-white rounded-xl shadow hover:scale-105 transition transform">
+          <h3 class="text-xl font-semibold mb-2">📑 Saved Articles</h3>
+          <p>Check your saved/bookmarked articles</p>
+        </a>
+      </div>
+    <% } else { %>
+      <p class="text-gray-700">Please <a href="/login" class="text-emerald-600 hover:underline">login</a> to access profile and saved articles.</p>
+    <% } %>
+  </div>
+</div>

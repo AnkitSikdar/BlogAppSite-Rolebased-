@@ -1,0 +1,20 @@
+<aside class="fixed top-16 left-0 w-64 h-full bg-white shadow-lg">
+  <div class="p-6 border-b">
+    <h2 class="text-xl font-bold text-gray-700">Reader Panel</h2>
+  </div>
+
+  <nav class="mt-4 space-y-2">
+    <a href="/reader/dashboard" class="block px-6 py-2 hover:bg-emerald-100 rounded-md">🏠 Dashboard</a>
+    <a href="/reader/profile" class="block px-6 py-2 hover:bg-emerald-100 rounded-md">👤 My Profile</a>
+
+    <!-- ✅ Saved with Count Badge -->
+    <a href="/reader/saved" 
+       class="flex items-center justify-between px-6 py-2 text-gray-700 hover:bg-emerald-100 rounded-md">
+      <span>💾 Saved</span>
+      <span id="sidebar-saved-count" 
+            class="bg-emerald-600 text-white text-xs font-semibold px-2 py-1 rounded-full">
+        <%= currentUser && currentUser.savedArticles ? currentUser.savedArticles.length : 0 %>
+      </span>
+    </a>
+  </nav>
+</aside>

@@ -1,0 +1,29 @@
+<div class="p-6 bg-gradient-to-br from-white to-emerald-50 rounded-xl shadow-lg border border-emerald-100">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4">Reader Dashboard</h2>
+  <p class="text-gray-600 mb-6">Welcome, <span class="font-semibold text-emerald-600"><%= currentUser.username %></span> 🎉</p>
+
+  <!-- Quick links -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <a href="/reader/profile" class="block bg-white rounded-lg shadow hover:shadow-md transition p-6 text-center border border-gray-200">
+      <h3 class="text-lg font-semibold text-gray-800">👤 My Profile</h3>
+      <p class="text-sm text-gray-500 mt-2">View & edit your account</p>
+    </a>
+
+    <a href="/reader/saved" class="block bg-white rounded-lg shadow hover:shadow-md transition p-6 text-center border border-gray-200">
+      <h3 class="text-lg font-semibold text-gray-800">💾 Saved Articles</h3>
+      <p class="text-sm text-gray-500 mt-2">See your saved articles</p>
+    </a>
+
+    <a href="/reader/home" 
+   class="block bg-white rounded-lg shadow hover:shadow-md transition p-6 text-center border border-gray-200">
+  <h3 class="text-lg font-semibold text-gray-800">🏠 Homepage</h3>
+  <p class="text-sm text-gray-500 mt-2">Explore latest posts</p>
+</a>
+
+    <a href="/reader/explore" class="block bg-white rounded-lg shadow hover:shadow-md transition p-6 text-center border border-gray-200">
+  <h3 class="text-lg font-semibold text-gray-800">🌍 Explore Articles</h3>
+  <p class="text-sm text-gray-500 mt-2">Browse & filter published posts</p>
+</a>
+</a>
+  </div>
+</div>

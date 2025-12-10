@@ -1,0 +1,43 @@
+<div class="max-w-6xl mx-auto mt-10 px-6">
+  <!-- Page Title -->
+  <h2 class="text-3xl font-bold text-gray-800 mb-6">Author Dashboard</h2>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <!-- Total Articles -->
+    <div class="bg-white rounded-xl shadow-md p-6 border border-gray-200 text-center">
+      <h3 class="text-lg font-semibold text-gray-600">Total Articles</h3>
+      <p class="text-4xl font-bold text-emerald-600 mt-2"><%= totalArticles %></p>
+    </div>
+
+    <!-- Published -->
+    <div class="bg-white rounded-xl shadow-md p-6 border border-gray-200 text-center">
+      <h3 class="text-lg font-semibold text-gray-600">Published</h3>
+      <p class="text-4xl font-bold text-blue-600 mt-2"><%= publishedArticles %></p>
+    </div>
+
+    <!-- Drafts -->
+    <div class="bg-white rounded-xl shadow-md p-6 border border-gray-200 text-center">
+      <h3 class="text-lg font-semibold text-gray-600">Drafts</h3>
+      <p class="text-4xl font-bold text-yellow-600 mt-2"><%= draftArticles %></p>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <a href="/author/articles" class="block bg-emerald-600 text-white rounded-xl shadow-md p-6 hover:bg-emerald-700 transition">
+      <h3 class="text-xl font-semibold">📑 My Articles</h3>
+      <p class="text-sm mt-2 text-emerald-100">View and manage your articles</p>
+    </a>
+
+    <a href="/author/articles/create" class="block bg-blue-600 text-white rounded-xl shadow-md p-6 hover:bg-blue-700 transition">
+      <h3 class="text-xl font-semibold">✍️ Create Article</h3>
+      <p class="text-sm mt-2 text-blue-100">Write a new article</p>
+    </a>
+
+    <a href="/author/profile" class="block bg-gray-700 text-white rounded-xl shadow-md p-6 hover:bg-gray-800 transition">
+      <h3 class="text-xl font-semibold">👤 My Profile</h3>
+      <p class="text-sm mt-2 text-gray-300">Update your profile info</p>
+    </a>
+  </div>
+</div>
